@@ -1,0 +1,71 @@
+[
+  {
+    "id": "CR-260120",
+    "customer": "demo-1",
+    "name": "Анна",
+    "product": "Кредитная заявка",
+    "decision": "declined",
+    "issued": "2026-12-01",
+    "proposed": [
+      "arrears",
+      "limit"
+    ],
+    "truth": [
+      "arrears",
+      "limit"
+    ],
+    "evidence": {
+      "arrears": "observed_delays",
+      "limit": "credit_limit"
+    },
+    "initial_state": "published"
+  },
+  {
+    "id": "CR-260121",
+    "customer": "demo-2",
+    "name": "Михаил",
+    "product": "Кредитная заявка",
+    "decision": "declined",
+    "issued": "2026-12-01",
+    "proposed": [
+      "balances",
+      "arrears",
+      "limit"
+    ],
+    "truth": [
+      "balances",
+      "arrears",
+      "limit"
+    ],
+    "evidence": {
+      "arrears": "observed_delays",
+      "balances": "balance_observed",
+      "limit": "credit_limit"
+    },
+    "initial_state": "published"
+  },
+  {
+    "id": "CR-260122",
+    "customer": "demo-3",
+    "name": "Елена",
+    "product": "Кредитная заявка",
+    "decision": "declined",
+    "issued": "2026-12-01",
+    "proposed": [
+      "limit",
+      "arrears",
+      "payments"
+    ],
+    "truth": [
+      "limit",
+      "arrears",
+      "payments"
+    ],
+    "evidence": {
+      "arrears": "observed_delays",
+      "payments": "payment_history",
+      "limit": "credit_limit"
+    },
+    "initial_state": "draft"
+  }
+]

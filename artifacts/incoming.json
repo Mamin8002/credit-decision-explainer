@@ -1,0 +1,24 @@
+{
+  "id": "CR-260123",
+  "customer": "demo-4",
+  "name": "Алексей",
+  "product": "Кредитная заявка",
+  "decision": "declined",
+  "issued": "2026-12-01",
+  "proposed": [
+    "arrears",
+    "payments",
+    "limit"
+  ],
+  "truth": [
+    "arrears",
+    "payments",
+    "limit"
+  ],
+  "evidence": {
+    "arrears": "observed_delays",
+    "payments": "payment_history",
+    "limit": "credit_limit"
+  },
+  "initial_state": "draft"
+}
