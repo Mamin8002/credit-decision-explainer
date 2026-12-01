@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f8f6">
+  <title>Решение по заявке · Право знать</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/client.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="top-inner">
+    <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M16 3 28 8v9c0 6-5.7 10-12 13C9.7 27 4 23 4 17V8z" fill="currentColor"/><path d="m10 16 4 4 8-9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>право знать<span class="brand-dot">.</span><small>СЕРВИС ПОДДЕРЖКИ БАНКА</small></span></a>
+    <div class="top-actions"><span class="secure-label"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Личный кабинет</span><div id="avatar" class="avatar">А</div></div>
+  </div></header>
+  <main class="container">
+    <div class="demo-strip"><span><span class="dot"></span> Демонстрация банковского сервиса</span><div><label for="profile">Учебный клиент</label><select id="profile" aria-label="Учебный клиент"></select><a href="/bank" class="small-link">Кабинет сотрудника <span>↗</span></a></div></div>
+    <div id="page-error" class="error" hidden role="alert"></div>
+    <section id="login-view" class="card login-card" hidden><div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div><h1>Войдите как клиент</h1><p>Выберите учебный профиль в верхней части страницы, чтобы посмотреть объяснение решения по своей заявке.</p><button id="client-login" class="button primary" type="button">Открыть профиль Анны</button></section>
+    <div id="client-view" hidden>
+      <div class="breadcrumb"><span>Главная</span><span>›</span><span>Кредиты</span><span>›</span><strong>Решение по заявке</strong></div>
+      <div class="heading-row"><div><div class="eyebrow">ВАША ЗАЯВКА</div><h1>Решение по кредиту</h1><p>Понятное объяснение и помощь на каждом шаге.</p></div><span class="case-number" id="case-number">—</span></div>
+      <div class="client-grid">
+        <section class="client-main">
+          <article class="decision-card">
+            <div class="decision-main"><span class="decision-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span><div><span class="status warning">Заявка не одобрена</span><h2 id="decision-title">Пока не можем одобрить кредит</h2><p id="decision-text">Понимаем, что это решение может огорчить. Мы подготовили объяснение, чтобы вы могли узнать причины и разобраться в ситуации.</p></div></div>
+            <div class="decision-meta"><div><span>Продукт</span><strong id="product">Кредитная заявка</strong></div><div><span>Дата решения (демо)</span><strong id="issued">—</strong></div><div><span>Статус объяснения</span><strong id="explanation-state">—</strong></div></div>
+          </article>
+          <div class="section-title"><div><div class="eyebrow">ПРОЗРАЧНОСТЬ РЕШЕНИЯ</div><h2>Почему отказали</h2></div><span id="verified" class="verified" hidden><span>✓</span> Причины проверены</span></div>
+          <p class="section-subtitle">Факторы, которые повлияли на решение именно по вашей заявке, и способы проверить сведения.</p>
+          <div id="reasons" class="reason-stack" aria-live="polite"></div>
+          <article class="card review-card"><div class="review-heading"><div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v5h5M10 12h5M10 16h5"/><path d="m3 12 2 2 3-3"/></svg></div><div><h3>Считаете, что в данных есть ошибка?</h3><p>Вы можете обратиться за проверкой сведений по этой заявке. Обращение увидит сотрудник банка.</p></div></div>
+            <div id="review-status" hidden></div><div class="review-buttons"><button id="review-open" class="button primary" type="button">Запросить проверку <span>→</span></button><button id="print" class="button secondary" type="button">Сохранить объяснение</button></div>
+          </article>
+          <p class="footnote">Объяснение отражает факторы, подтверждённые в учебной модели. Исправление данных или повторное обращение не гарантирует одобрения. Сервис не принимает кредитные решения.</p>
+        </section>
+        <aside class="card chat-card">
+          <div class="chat-header"><span class="assistant-icon"><svg viewBox="0 0 24 24"><path d="M5 5h14v11H9l-4 4z"/><path d="M9 10h6M9 13h4"/></svg></span><div><h3>Помощник банка</h3><p><span class="dot"></span> Объясняет ваше решение</p></div></div>
+          <div class="chat-benefit"><svg viewBox="0 0 24 24"><path d="M12 3 21 7v5c0 5-4 8-9 10-5-2-9-5-9-10V7z"/><path d="m8 12 3 3 5-6"/></svg><span>Помощник использует только допустимые сведения из вашей заявки.</span></div>
+          <div id="messages" class="messages" role="log" aria-live="polite"></div>
+          <div class="chat-bottom"><span class="small muted">Что вы хотите узнать?</span><div class="quick-chips">
+            <button type="button" class="chip" data-question="Почему мне отказали?">Объясните причины</button>
+            <button type="button" class="chip" data-question="Что мне делать дальше?">Что делать дальше?</button>
+            <button type="button" class="chip" data-question="Как оспорить ошибку?">Как оспорить ошибку?</button>
+          </div><form id="chat-form" class="chat-form"><label for="question" class="sr-only">Ваш вопрос</label><textarea id="question" rows="2" maxlength="1000" placeholder="Напишите свой вопрос…" required></textarea><button id="send" class="send" type="submit" aria-label="Отправить"><svg viewBox="0 0 24 24"><path d="m3 3 18 9-18 9 4-9-4-9zM7 12h14"/></svg></button></form>
+          <p id="chat-note" class="chat-note">Помощник не принимает кредитных решений.</p></div>
+        </aside>
+      </div>
+    </div>
+    <footer><span>Право знать · Учебный прототип банковского сервиса</span><span>Не используйте реальные персональные данные</span></footer>
+  </main>
+  <dialog id="review-dialog"><form id="review-form"><div class="dialog-header"><div><div class="eyebrow">ОБРАЩЕНИЕ В БАНК</div><h2>Запросить проверку</h2></div><button id="dialog-close" class="icon-button" type="button" aria-label="Закрыть">×</button></div><p class="muted">Укажите, какие сведения нужно уточнить. В демо не вводите реальные персональные данные.</p><label for="review-reason">Что проверить?</label><select id="review-reason" required><option value="history">Сведения кредитной истории</option><option value="payments">Сведения о платежах</option><option value="balance">Остаток задолженности</option><option value="other">Другие сведения</option></select><label for="review-comment">Комментарий (необязательно)</label><textarea id="review-comment" maxlength="400" rows="4" placeholder="Например: один из платежей был внесён вовремя"></textarea><p id="review-error" class="error" hidden role="alert"></p><button id="review-submit" class="button primary full" type="submit">Отправить запрос</button></form></dialog>
+</body>
+</html>

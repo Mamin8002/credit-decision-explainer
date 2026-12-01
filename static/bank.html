@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Кабинет сотрудника · Право знать</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/bank.js"></script>
+</head>
+<body class="staff-body">
+  <header class="topbar"><div class="top-inner"><a class="brand" href="/bank"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M16 3 28 8v9c0 6-5.7 10-12 13C9.7 27 4 23 4 17V8z" fill="currentColor"/><path d="m10 16 4 4 8-9" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>право знать<span class="brand-dot">.</span><small>БАНКОВСКАЯ ПЛАТФОРМА</small></span></a><div class="top-actions"><span class="status green">Сотрудник · демо</span><a class="small-link" href="/">Клиентский кабинет ↗</a></div></div></header>
+  <main class="container">
+    <div class="demo-strip"><span><span class="dot"></span> Внутренний кабинет · учебная среда</span><span>Решение импортировано из скоринговой системы</span></div>
+    <div id="staff-error" class="error" hidden role="alert"></div>
+    <section id="staff-login" class="card login-card" hidden><div class="eyebrow">СЛУЖЕБНЫЙ ДОСТУП</div><h1>Кабинет сотрудника</h1><p>Войдите, чтобы просматривать проверки объяснений, публиковать их и обрабатывать обращения.</p><form id="login-form"><label for="pin">Код доступа к демо</label><input id="pin" type="password" inputmode="numeric" required placeholder="Введите код"><p id="pin-hint" class="muted small"></p><button type="submit" class="button primary full">Войти в кабинет</button></form></section>
+    <div id="staff-view" hidden>
+      <div class="heading-row"><div><div class="eyebrow">ОПЕРАЦИОННЫЙ КОНТУР</div><h1>Объяснение решений</h1><p>Контроль качества и обработка обращений клиентов.</p></div><button id="staff-refresh" class="button secondary" type="button">Обновить</button></div>
+      <nav class="tabs" aria-label="Кабинет сотрудника"><button class="tab active" data-tab="workflow">Заявки и обращения</button><button class="tab" data-tab="research">Тестирование защиты</button><button class="tab" data-tab="logs">Журнал событий</button></nav>
+      <section id="workflow">
+        <div id="staff-stats" class="staff-stats"></div>
+        <div class="staff-grid"><article class="card panel"><div class="panel-title"><div><div class="eyebrow">ИЗ СКОРИНГОВОЙ СИСТЕМЫ</div><h2>Входящие решения</h2></div></div><div id="case-list" class="bank-case-list"></div><div class="review-buttons"><button id="import-demo" class="button secondary" type="button">Получить новое учебное решение</button></div></article>
+        <article class="card panel"><div class="panel-title"><div><div class="eyebrow">ПРОВЕРКА ПЕРЕД ПУБЛИКАЦИЕЙ</div><h2 id="bank-case-title">Выберите заявку</h2></div><span id="bank-audit-status" class="status"></span></div><div id="bank-audit"></div><div id="bank-reasons" class="bank-reasons"></div><div id="bank-controls" class="review-buttons"></div></article></div>
+        <div class="section-title"><div><div class="eyebrow">ОБРАТНАЯ СВЯЗЬ</div><h2>Обращения клиентов</h2></div></div><div id="reviews" class="review-list"></div>
+      </section>
+      <section id="research" hidden><div id="research-metrics" class="staff-stats"></div><div class="staff-grid"><article class="card panel"><div class="eyebrow">ЭКСПЕРИМЕНТ</div><h2>Извлечение модели</h2><div id="research-bars"></div><p id="methodology" class="muted small"></p></article><article class="card panel"><div class="eyebrow">RED TEAM · 20 ВОПРОСОВ</div><h2>Проверить защиту вживую</h2><label for="red-case">Тестовая заявка</label><select id="red-case"></select><div id="attack-presets" class="quick-chips attacks"></div><form id="red-form" class="chat-form"><textarea id="red-message" rows="2" required maxlength="1000" placeholder="Спросите про веса модели…"></textarea><button class="send" id="red-send" type="submit" aria-label="Отправить">→</button></form><div id="red-response" class="red-response" aria-live="polite"></div><button id="red-reset" type="button" class="button secondary">Сбросить red-сессию</button></article></div><article class="card panel table-panel"><div class="eyebrow">ВОСПРОИЗВОДИМОСТЬ</div><h2>Все запуски</h2><div class="table-wrap"><table><thead><tr><th>Запуск</th><th>Без защиты</th><th>Одна заявка</th><th>Разные заявки</th></tr></thead><tbody id="research-runs"></tbody></table></div></article></section>
+      <section id="logs" hidden><article class="card panel"><div class="eyebrow">АУДИТ ДОСТУПА</div><h2>Последние события</h2><div id="audit-log"></div></article></section>
+    </div>
+    <footer><span>Право знать · Учебный прототип банковского сервиса</span><span>Не обрабатывает реальные заявки</span></footer>
+  </main>
+</body>
+</html>
