@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+!.env.example
+data/
+models/
+
+# Runtime data, credentials, model weights, logs and QA captures stay local.
+artifacts/*
+!artifacts/cases.json
+!artifacts/incoming.json
+!artifacts/research.json
+!artifacts/model-validation-v2.json
+!artifacts/product-validation-v2.json
+*.db
+*.sqlite
+*.sqlite3
+*.key
+*.pem
+*.joblib
+*.gguf
