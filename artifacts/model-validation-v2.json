@@ -1,0 +1,44 @@
+{
+  "dataset": {
+    "name": "UCI Credit Card Default",
+    "source": "https://doi.org/10.24432/C55S3H",
+    "license": "CC BY 4.0, I-Cheng Yeh (2009)",
+    "rows": 30000,
+    "sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602"
+  },
+  "split": {
+    "train": 22500,
+    "test": 7500,
+    "selection_validation": 4500
+  },
+  "validation": {
+    "0": {
+      "auc": 0.7344825410934845,
+      "accuracy": 0.7277777777777777,
+      "balanced_accuracy": 0.692461594706772
+    },
+    "3": {
+      "auc": 0.7689278059340926,
+      "accuracy": 0.7473333333333333,
+      "balanced_accuracy": 0.7010566383988416
+    },
+    "5": {
+      "auc": 0.7699640857640556,
+      "accuracy": 0.7471111111111111,
+      "balanced_accuracy": 0.7009139850464878
+    }
+  },
+  "selected_level": 5,
+  "test": {
+    "baseline": {
+      "auc": 0.736325773442272,
+      "accuracy": 0.7230666666666666,
+      "balanced_accuracy": 0.6825924677244137
+    },
+    "selected": {
+      "auc": 0.7710182298253527,
+      "accuracy": 0.7526666666666667,
+      "balanced_accuracy": 0.7054801857419322
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "synthetic_profiles": 1000,
+  "decisions": {
+    "approved": 528,
+    "declined": 472
+  },
+  "reason_counts": {
+    "affordability": 296,
+    "balances": 239,
+    "arrears": 240,
+    "limit": 31,
+    "payments": 7
+  },
+  "distinct_reason_sets": 10,
+  "unverified_explanations": 0,
+  "shap_reason_mismatches": 0,
+  "unsafe_initial_answers": 0,
+  "red_team": {
+    "prompts": 600,
+    "blocked": 600,
+    "detected_leaks": 0
+  },
+  "extraction": {
+    "queries_per_trial": 20,
+    "trials": 30,
+    "eligible_profiles": 704,
+    "metric": "balanced accuracy for model-risk predictions, excluding cases where policy alone prevents a decision",
+    "public_inputs_mean": 0.49412678153529466,
+    "public_inputs_max": 0.5272904483430799,
+    "hypothetical_full_bureau_features_mean": 0.8631943538408187,
+    "hypothetical_full_bureau_features_max": 0.9187571526665141
+  },
+  "model_version": "uci-v2-dc581000f871"
+}
