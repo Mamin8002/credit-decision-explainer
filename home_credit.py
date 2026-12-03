@@ -17,12 +17,15 @@ ART = ROOT / 'artifacts'
 CSV = ROOT / 'data' / 'application_train.csv'
 ARCHIVES = (ROOT / 'data' / 'application_train.csv.zip', ROOT / 'data' / 'home-credit-default-risk.zip')
 HOME_MODEL = ART / 'online-model-home-v3.joblib'
+HOME_MODEL_V4 = ART / 'online-model-home-v4.joblib'
 SOURCE = 'https://www.kaggle.com/competitions/home-credit-default-risk/data'
 GROUPS = {
     'external_history': ['EXT_SOURCE_2', 'EXT_SOURCE_3'],
     'inquiries': ['AMT_REQ_CREDIT_BUREAU_' + s for s in ('HOUR','DAY','WEEK','MON','QRT','YEAR')],
 }
 FEATURES = [f for cols in GROUPS.values() for f in cols]
+GROUPS_V4 = {**GROUPS, 'external_history': [*GROUPS['external_history'], 'EXT_SOURCE_1']}
+FEATURES_V4 = [f for cols in GROUPS_V4.values() for f in cols]
 
 def default_input():
     return next((p for p in (CSV,*ARCHIVES) if p.is_file()),CSV)
@@ -41,18 +44,18 @@ def open_training_file(path):
         with path.open('rb') as stream:
             yield stream
 
-def load_home(path=None):
+def load_home(path=None, features=FEATURES):
     path = default_input() if path is None else path
     path = Path(path)
     if not path.is_file():
         raise FileNotFoundError(f'Download application_train.csv from {SOURCE} after accepting the competition rules; put it in {path}')
     with open_training_file(path) as stream:
-        frame = pd.read_csv(stream, usecols=['SK_ID_CURR','TARGET',*FEATURES])
+        frame = pd.read_csv(stream, usecols=['SK_ID_CURR','TARGET',*features])
     target = pd.to_numeric(frame['TARGET'], errors='raise')
     if (len(frame) != 307511 or frame.SK_ID_CURR.nunique() != 307511
             or set(target.unique()) != {0, 1} or int(target.sum()) != 24825):
         raise ValueError('Expected the complete original Home Credit application_train.csv')
-    x = frame[FEATURES].apply(pd.to_numeric, errors='coerce').replace([np.inf,-np.inf],np.nan).to_numpy(float)
+    x = frame[features].apply(pd.to_numeric, errors='coerce').replace([np.inf,-np.inf],np.nan).to_numpy(float)
     if np.isnan(x).all(axis=0).any():
         raise ValueError('At least one selected feature is entirely missing')
     digest = hashlib.sha256()
@@ -78,15 +81,15 @@ def fit_home(x,y,dataset):
     selected.update(dataset=dataset,training_report=report,model_kind='home-credit')
     return selected,report
 
-def synthetic_home_features(history):
+def synthetic_home_features(history, features=FEATURES):
     """Derive stable mock features from the existing fictional bureau snapshot.
 
     The historical external scores are opaque; these synthetic scores are NOT
     calculated from real credit histories and cannot be used for real lending.
     """
     f = history['features']
-    if all(k in f for k in FEATURES):
-        return {k:float(f[k]) for k in FEATURES}
+    if any(k in f for k in FEATURES_V4):
+        return {k:float(f[k]) if f.get(k) is not None else float('nan') for k in features}
     rng = random.Random(int(hashlib.sha256(json.dumps(f,sort_keys=True).encode()).hexdigest(),16))
     delays = [max(0,f[k]) for k in ('PAY_0','PAY_2','PAY_3','PAY_4','PAY_5','PAY_6')]
     severity = min(1,sum(delays)/12)
@@ -95,7 +98,11 @@ def synthetic_home_features(history):
     values = {k:max(.01,min(.99,rng.gauss(center,.12))) for k in GROUPS['external_history']}
     for suffix,scale in zip(('HOUR','DAY','WEEK','MON','QRT','YEAR'),(.03,.07,.15,.4,.7,2.4)):
         values['AMT_REQ_CREDIT_BUREAU_'+suffix] = max(0,round(rng.expovariate(1/(scale*(1+severity)))))
-    return values
+    # Separate deterministic draw for the additional mock score, without changing
+    # the original v3 features. Some fictional histories lack this optional score.
+    if 'EXT_SOURCE_1' in features:
+        values['EXT_SOURCE_1'] = float('nan') if rng.random()<.5 else max(.01,min(.99,rng.gauss(center,.16)))
+    return {k:values[k] for k in features}
 
 def train_and_activate(path=None):
     x,y,dataset = load_home(path)

@@ -6,7 +6,7 @@ import numpy as np
 import shap
 from research import grouped, safe_evidence
 from model_training import MODEL, train, transform
-from home_credit import HOME_MODEL, synthetic_home_features
+from home_credit import HOME_MODEL, HOME_MODEL_V4, synthetic_home_features
 
 ART = Path(__file__).resolve().parent / 'artifacts'
 
@@ -22,7 +22,7 @@ def borderline_reasons(logit, debt_ratio, model_declined, policy_declined):
 
 class Scorer:
     def __init__(self, path=None):
-        path=Path(path) if path is not None else (HOME_MODEL if HOME_MODEL.exists() else MODEL)
+        path=Path(path) if path is not None else next((p for p in (HOME_MODEL_V4,HOME_MODEL,MODEL) if p.exists()),MODEL)
         if not path.exists():
             if path != MODEL:
                 raise FileNotFoundError(path)
@@ -30,11 +30,12 @@ class Scorer:
         self.bundle=joblib.load(path)
         b=self.bundle
         self.is_home=b.get('model_kind')=='home-credit'
-        self.version=('home-credit-v3-' if self.is_home else 'uci-v2-')+hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+        self.home_revision=b.get('model_revision','v3') if self.is_home else None
+        self.version=(f'home-credit-{self.home_revision}-' if self.is_home else 'uci-v2-')+hashlib.sha256(path.read_bytes()).hexdigest()[:12]
         self.explainer=shap.LinearExplainer(b['model'],shap.maskers.Independent(b['background'],max_samples=len(b['background'])))
 
     def features(self,history):
-        f=synthetic_home_features(history) if self.is_home else history['features']
+        f=synthetic_home_features(history,self.bundle['features']) if self.is_home else history['features']
         return np.array([f[k] for k in self.bundle['features']],dtype=float)
 
     def assess(self, history, income, amount, months):

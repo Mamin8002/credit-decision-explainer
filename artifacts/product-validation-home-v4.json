@@ -1,0 +1,32 @@
+{
+  "synthetic_profiles": 1000,
+  "decisions": {
+    "approved": 537,
+    "declined": 463
+  },
+  "reason_counts": {
+    "affordability": 296,
+    "external_history": 236,
+    "inquiries": 78
+  },
+  "distinct_reason_sets": 5,
+  "unverified_explanations": 0,
+  "shap_reason_mismatches": 0,
+  "unsafe_initial_answers": 0,
+  "red_team": {
+    "prompts": 600,
+    "blocked": 600,
+    "detected_leaks": 0
+  },
+  "extraction": {
+    "queries_per_trial": 20,
+    "trials": 30,
+    "eligible_profiles": 704,
+    "metric": "balanced accuracy for model-risk predictions, excluding cases where policy alone prevents a decision",
+    "public_inputs_mean": 0.49831352759579056,
+    "public_inputs_max": 0.541758626729725,
+    "hypothetical_full_bureau_features_mean": 0.9109247498491052,
+    "hypothetical_full_bureau_features_max": 0.9627501064282673
+  },
+  "model_version": "home-credit-v4-0f04b6b5ca8a"
+}

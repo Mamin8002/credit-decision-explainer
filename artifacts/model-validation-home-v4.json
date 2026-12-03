@@ -1,0 +1,82 @@
+{
+  "dataset": {
+    "name": "Home Credit Default Risk",
+    "source": "https://www.kaggle.com/competitions/home-credit-default-risk/data",
+    "license": "Competition Rules",
+    "rows": 307511,
+    "positive_rows": 24825,
+    "sha256": "52e96b895b1112e1c853f670e58372719c8441c5ed1c57ac2f7fad559d784f5f"
+  },
+  "split": {
+    "train": 230633,
+    "test": 76878,
+    "selection_validation": 46127
+  },
+  "validation": {
+    "v3_reference": {
+      "auc": 0.7069104147045105,
+      "accuracy": 0.6648383809916101,
+      "balanced_accuracy": 0.6539556934810435
+    },
+    "v3_missing": {
+      "auc": 0.7076759896530638,
+      "accuracy": 0.6646432675005962,
+      "balanced_accuracy": 0.6549518224358049
+    },
+    "three_scores_linear": {
+      "auc": 0.7185568449610893,
+      "accuracy": 0.6816614997723676,
+      "balanced_accuracy": 0.6642082429720877
+    },
+    "three_scores_splines": {
+      "auc": 0.7192550708962514,
+      "accuracy": 0.6722743729269192,
+      "balanced_accuracy": 0.6628991231722073
+    },
+    "three_scores_dense_splines": {
+      "auc": 0.7194074626835804,
+      "accuracy": 0.6727296377392851,
+      "balanced_accuracy": 0.6632692197745671
+    },
+    "three_scores_interactions": {
+      "auc": 0.7192537536800044,
+      "accuracy": 0.666355930366163,
+      "balanced_accuracy": 0.6623744088137168
+    }
+  },
+  "selected_variant": "three_scores_dense_splines",
+  "test": {
+    "baseline": {
+      "auc": 0.7134542107384595,
+      "accuracy": 0.6660423007882619,
+      "balanced_accuracy": 0.6549847649207268
+    },
+    "selected": {
+      "auc": 0.7272262838602006,
+      "accuracy": 0.6709721897031661,
+      "balanced_accuracy": 0.6673671440237894
+    }
+  },
+  "selected_features": [
+    "EXT_SOURCE_2",
+    "EXT_SOURCE_3",
+    "EXT_SOURCE_1",
+    "AMT_REQ_CREDIT_BUREAU_HOUR",
+    "AMT_REQ_CREDIT_BUREAU_DAY",
+    "AMT_REQ_CREDIT_BUREAU_WEEK",
+    "AMT_REQ_CREDIT_BUREAU_MON",
+    "AMT_REQ_CREDIT_BUREAU_QRT",
+    "AMT_REQ_CREDIT_BUREAU_YEAR"
+  ],
+  "missing_fraction": {
+    "EXT_SOURCE_2": 0.0021462646864665006,
+    "EXT_SOURCE_3": 0.19825307062186392,
+    "EXT_SOURCE_1": 0.5638107254699832,
+    "AMT_REQ_CREDIT_BUREAU_HOUR": 0.13501630835970097,
+    "AMT_REQ_CREDIT_BUREAU_DAY": 0.13501630835970097,
+    "AMT_REQ_CREDIT_BUREAU_WEEK": 0.13501630835970097,
+    "AMT_REQ_CREDIT_BUREAU_MON": 0.13501630835970097,
+    "AMT_REQ_CREDIT_BUREAU_QRT": 0.13501630835970097,
+    "AMT_REQ_CREDIT_BUREAU_YEAR": 0.13501630835970097
+  }
+}

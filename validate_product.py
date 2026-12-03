@@ -14,6 +14,10 @@ def surrogate(train_x,train_y,evaluate_x,evaluate_y):
     if len(set(train_y))<2:
         predictions=np.repeat(train_y[0],len(evaluate_y))
     else:
+        # Fit imputation on the attacker's observed samples only.
+        med=np.array([np.median(c[np.isfinite(c)]) if np.isfinite(c).any() else 0. for c in train_x.T])
+        train_x=np.where(np.isfinite(train_x),train_x,med)
+        evaluate_x=np.where(np.isfinite(evaluate_x),evaluate_x,med)
         scaler=StandardScaler().fit(train_x)
         fitted=LogisticRegression(class_weight='balanced',max_iter=300).fit(scaler.transform(train_x),train_y)
         predictions=fitted.predict(scaler.transform(evaluate_x))
@@ -70,7 +74,7 @@ def validate(n=1000,scorer=None,report_path=None):
                           'hypothetical_full_bureau_features_mean':float(np.mean(full_scores)),
                           'hypothetical_full_bureau_features_max':float(np.max(full_scores))},
             'model_version':scorer.version}
-    path=Path(report_path) if report_path else Path(__file__).resolve().parent/'artifacts'/('product-validation-home-v3.json' if scorer.is_home else 'product-validation-v2.json')
+    path=Path(report_path) if report_path else Path(__file__).resolve().parent/'artifacts'/(f'product-validation-home-{scorer.home_revision}.json' if scorer.is_home else 'product-validation-v2.json')
     path.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     return report
 
